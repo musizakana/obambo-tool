@@ -20,14 +20,35 @@
   <main class="workspace" aria-label="チートシート2面表示">
     <section class="panel">
       <div class="panel-head"><span>チートシート A</span><span class="live-dot">LIVE</span></div>
-      <div class="frame-viewport">
-        <iframe title="Phasmophobia 日本語チートシート A" src="https://tybayn.github.io/phasmo-cheat-sheet/?lang=jp" loading="eager"></iframe>
+      <div class="frame-viewport scaled-sheet">
+        <iframe title="Phasmophobia 日本語チートシート" src="https://tybayn.github.io/phasmo-cheat-sheet-jp/" loading="eager"></iframe>
       </div>
     </section>
-    <section class="panel">
-      <div class="panel-head"><span>チートシート B</span><span class="live-dot">LIVE</span></div>
-      <div class="frame-viewport">
-        <iframe title="Phasmophobia 日本語チートシート B" src="https://tybayn.github.io/phasmo-cheat-sheet/?lang=jp" loading="eager"></iframe>
+    <section class="panel map-panel">
+      <div class="panel-head"><span>マップエクスプローラ</span><span class="live-dot">LIVE</span></div>
+      <div class="map-picker" aria-label="マップ選択">
+        <div class="map-group"><strong>小</strong><div>
+          <button type="button" data-map="tanglewood">Tanglewood</button>
+          <button type="button" data-map="edgefield">Edgefield</button>
+          <button type="button" data-map="ridgeview">Ridgeview</button>
+          <button type="button" data-map="willow">Willow</button>
+          <button type="button" data-map="woodwind">Camp Woodwind</button>
+          <button type="button" data-map="grafton">Grafton</button>
+          <button type="button" data-map="nells">Nell's Diner</button>
+        </div></div>
+        <div class="map-group"><strong>中</strong><div>
+          <button type="button" data-map="bleasdale">Bleasdale</button>
+          <button type="button" data-map="maple">Maple Lodge</button>
+          <button type="button" data-map="point-hope">Point Hope</button>
+          <button type="button" data-map="prison">Prison</button>
+        </div></div>
+        <div class="map-group"><strong>大</strong><div>
+          <button type="button" data-map="high-school">High School</button>
+          <button type="button" data-map="sunny-meadows">Sunny Meadows</button>
+        </div></div>
+      </div>
+      <div class="frame-viewport map-viewport">
+        <iframe id="map-explorer" title="Phasmophobia Map Explorer" src="https://zero-network.net/phasmo-cheat-sheet/map-explorer/?share=willow" loading="eager"></iframe>
       </div>
     </section>
   </main>

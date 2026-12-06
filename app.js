@@ -7,7 +7,7 @@ const result = document.querySelector('#result');
 const SHEET_VIEWPORT_WIDTH = 1800;
 
 function fitEmbeddedSheets() {
-  document.querySelectorAll('.frame-viewport').forEach((viewport) => {
+  document.querySelectorAll('.scaled-sheet').forEach((viewport) => {
     const frame = viewport.querySelector('iframe');
     const scale = viewport.clientWidth / SHEET_VIEWPORT_WIDTH;
     frame.style.width = `${SHEET_VIEWPORT_WIDTH}px`;
@@ -17,8 +17,20 @@ function fitEmbeddedSheets() {
 }
 
 const sheetResizeObserver = new ResizeObserver(fitEmbeddedSheets);
-document.querySelectorAll('.frame-viewport').forEach((viewport) => sheetResizeObserver.observe(viewport));
+document.querySelectorAll('.scaled-sheet').forEach((viewport) => sheetResizeObserver.observe(viewport));
 window.addEventListener('load', fitEmbeddedSheets);
+
+const mapExplorer = document.querySelector('#map-explorer');
+const mapButtons = document.querySelectorAll('[data-map]');
+
+function openMap(button) {
+  const map = button.dataset.map;
+  mapExplorer.src = `https://zero-network.net/phasmo-cheat-sheet/map-explorer/?share=${encodeURIComponent(map)}`;
+  mapButtons.forEach((item) => item.classList.toggle('active', item === button));
+}
+
+mapButtons.forEach((button) => button.addEventListener('click', () => openMap(button)));
+document.querySelector('[data-map="willow"]').classList.add('active');
 
 function judgeMinute(rawMinute) {
   const minute = Number(rawMinute);
