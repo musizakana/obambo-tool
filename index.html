@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <title>オバンボ特定ツール</title>
+  <meta name="description" content="2つのPhasmophobia日本語チートシートと、現在の分数によるオバンボの状態判定を一画面にまとめたツールです。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PHASMOPHOBIA UTILITY</p>
+      <h1>オバンボ特定ツール</h1>
+    </div>
+    <a class="source-link" href="https://tybayn.github.io/phasmo-cheat-sheet/?lang=jp" target="_blank" rel="noopener noreferrer">元ページを開く</a>
+  </header>
+
+  <main class="workspace" aria-label="チートシート2面表示">
+    <section class="panel">
+      <div class="panel-head"><span>チートシート A</span><span class="live-dot">LIVE</span></div>
+      <div class="frame-viewport">
+        <iframe title="Phasmophobia 日本語チートシート A" src="https://tybayn.github.io/phasmo-cheat-sheet/?lang=jp" loading="eager"></iframe>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><span>チートシート B</span><span class="live-dot">LIVE</span></div>
+      <div class="frame-viewport">
+        <iframe title="Phasmophobia 日本語チートシート B" src="https://tybayn.github.io/phasmo-cheat-sheet/?lang=jp" loading="eager"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="checker">
+    <div class="checker-copy">
+      <p class="eyebrow">OBAMBO — MINUTE CHECK</p>
+      <h2>現在の「分」を入力</h2>
+      <p>時計の分だけを入力してください（例：21:37 → 37）</p>
+    </div>
+    <form class="minute-form" id="minute-form">
+      <label for="minute">分</label>
+      <input id="minute" name="minute" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="00" autocomplete="off" required>
+      <button type="submit">判定する</button>
+      <button class="secondary" type="button" id="now-button">現在時刻</button>
+    </form>
+    <output class="result waiting" id="result" aria-live="polite">
+      <span class="result-label">判定結果</span>
+      <strong>分を入力してください</strong>
+      <small>minute mod 4 を使用</small>
+    </output>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
