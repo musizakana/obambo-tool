@@ -13,3 +13,13 @@ Phasmophobia日本語チートシートとマップエクスプローラを左�
 ## このツールについて
 MIT Licenceで公開しています。
 ChatGPTにテキトーに作らせたので全く動作は保証できません。
+
+## Third-party content
+
+このプロジェクトは、以下の第三者Webサイトをiframeで表示しています。第三者のソースコードや素材を、このリポジトリへ複製・再配布するものではありません。
+
+- [Unofficial Phasmophobia Cheat Sheet](https://tybayn.github.io/phasmo-cheat-sheet/?lang=jp) — Ty Bayn / Zero-Network
+- [Map Explorer](https://zero-network.net/phasmo-cheat-sheet/map-explorer/) — Zero-Network
+- Map images — Fantismal
+
+これらの第三者コンテンツには、それぞれの著作権およびライセンスが適用されます。このリポジトリのMIT Licenseは、このリポジトリに含まれる独自のラッパーコードにのみ適用されます。
