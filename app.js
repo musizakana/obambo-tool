@@ -1,6 +1,5 @@
 const form = document.querySelector('#minute-form');
 const minuteInput = document.querySelector('#minute');
-const nowButton = document.querySelector('#now-button');
 const result = document.querySelector('#result');
 
 // Render each embedded sheet at a desktop-sized viewport, then scale it down to
@@ -23,7 +22,7 @@ window.addEventListener('load', fitEmbeddedSheets);
 
 function judgeMinute(rawMinute) {
   const minute = Number(rawMinute);
-  if (!Number.isInteger(minute) || minute < 0 || minute > 59) return null;
+  if (!Number.isInteger(minute) || minute < 0) return null;
   const remainder = minute % 4;
   return { minute, remainder, state: remainder === 0 || remainder === 3 ? '穏やか' : '攻撃的' };
 }
@@ -32,7 +31,7 @@ function renderJudgement() {
   const judgement = judgeMinute(minuteInput.value);
   if (!judgement) {
     result.className = 'result waiting';
-    result.innerHTML = '<span class="result-label">入力エラー</span><strong>0〜59の整数を入力</strong><small>時計の「分」に対応しています</small>';
+    result.innerHTML = '<span class="result-label">入力エラー</span><strong>0以上の整数を入力</strong><small>ゲーム内経過時間の「分」に対応しています</small>';
     return;
   }
   const calm = judgement.state === '穏やか';
@@ -42,4 +41,3 @@ function renderJudgement() {
 
 form.addEventListener('submit', (event) => { event.preventDefault(); renderJudgement(); });
 minuteInput.addEventListener('input', () => { if (minuteInput.value !== '') renderJudgement(); });
-nowButton.addEventListener('click', () => { minuteInput.value = new Date().getMinutes(); renderJudgement(); });

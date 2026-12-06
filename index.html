@@ -35,19 +35,18 @@
   <footer class="checker">
     <div class="checker-copy">
       <p class="eyebrow">OBAMBO — MINUTE CHECK</p>
-      <h2>現在の「分」を入力</h2>
-      <p>時計の分だけを入力してください（例：21:37 → 37）</p>
+      <h2>ゲーム内経過時間の「分」を入力</h2>
+      <p>コロンより左の数字を入力してください（例：1:23 → 1）</p>
     </div>
     <form class="minute-form" id="minute-form">
       <label for="minute">分</label>
-      <input id="minute" name="minute" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="00" autocomplete="off" required>
+      <input id="minute" name="minute" type="number" min="0" step="1" inputmode="numeric" placeholder="0" autocomplete="off" required>
       <button type="submit">判定する</button>
-      <button class="secondary" type="button" id="now-button">現在時刻</button>
     </form>
     <output class="result waiting" id="result" aria-live="polite">
       <span class="result-label">判定結果</span>
       <strong>分を入力してください</strong>
-      <small>minute mod 4 を使用</small>
+      <small>経過分 mod 4 を使用</small>
     </output>
   </footer>
 
