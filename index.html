@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080b10">
   <title>オバンボ特定ツール</title>
-  <meta name="description" content="2つのPhasmophobia日本語チートシートと、現在の分数によるオバンボの状態判定を一画面にまとめたツールです。">
+  <meta name="description" content="Phasmophobiaのチートシート、マップ、オバンボ・怨霊・正気度チェックを一画面にまとめた補助ツールです。">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -53,22 +53,71 @@
     </section>
   </main>
 
-  <footer class="checker">
-    <div class="checker-copy">
-      <p class="eyebrow">OBAMBO — MINUTE CHECK</p>
-      <h2>ゲーム内経過時間の「分」を入力</h2>
-      <p>コロンより左の数字を入力してください（例：1:23 → 1）</p>
-    </div>
-    <form class="minute-form" id="minute-form">
-      <label for="minute">分</label>
-      <input id="minute" name="minute" type="number" min="0" step="1" inputmode="numeric" placeholder="0" autocomplete="off" required>
-      <button type="submit">判定する</button>
-    </form>
-    <output class="result waiting" id="result" aria-live="polite">
-      <span class="result-label">判定結果</span>
-      <strong>分を入力してください</strong>
-      <small>経過分 mod 4 を使用</small>
-    </output>
+  <footer class="tool-bar">
+    <section class="tool-card obambo-card" id="obambo-card">
+      <div class="tool-title"><span>オバンボ</span><small>経過分</small></div>
+      <div class="obambo-control">
+        <label class="sr-only" for="minute">ゲーム内経過時間の分</label>
+        <input id="minute" type="number" min="0" step="1" inputmode="numeric" placeholder="0" autocomplete="off">
+        <span class="unit">分</span>
+      </div>
+      <output id="obambo-result" class="obambo-result" aria-live="polite">未判定</output>
+    </section>
+
+    <section class="tool-card onryo-card">
+      <div class="tool-title"><span>怨霊 火消し</span><small>0〜99回</small></div>
+      <div class="counter" aria-label="怨霊の火消し回数">
+        <button type="button" id="onryo-minus" aria-label="1減らす">−</button>
+        <output id="onryo-count" aria-live="polite">0</output>
+        <button type="button" id="onryo-plus" aria-label="1増やす">＋</button>
+      </div>
+    </section>
+
+    <section class="tool-card sanity-card">
+      <form id="sanity-form">
+        <div class="sanity-head">
+          <div class="tool-title"><span>正気度計算</span><small>経過時間から推定</small></div>
+          <output id="sanity-result" class="sanity-result" aria-live="polite">100.0%</output>
+        </div>
+
+        <div class="sanity-grid">
+          <fieldset class="time-fields">
+            <legend>通常照明</legend>
+            <label>Dark <small>0%</small><span><input id="dark-time" type="number" min="0" step="0.1" value="0" inputmode="decimal"><b>分</b></span></label>
+            <label>Dim <small>80%</small><span><input id="dim-time" type="number" min="0" step="0.1" value="0" inputmode="decimal"><b>分</b></span></label>
+          </fieldset>
+
+          <fieldset class="time-fields">
+            <legend>灯火</legend>
+            <label>Dark <small>0%</small><span><input id="fire-dark-time" type="number" min="0" step="0.1" value="0" inputmode="decimal"><b>分</b></span></label>
+            <label>Dim <small>80%</small><span><input id="fire-dim-time" type="number" min="0" step="0.1" value="0" inputmode="decimal"><b>分</b></span></label>
+          </fieldset>
+
+          <div class="option-stack">
+            <fieldset class="choice-group"><legend>灯火Tier</legend><div>
+              <label><input type="radio" name="fire-tier" value="0.67" checked><span>T1</span></label>
+              <label><input type="radio" name="fire-tier" value="0.5"><span>T2</span></label>
+              <label><input type="radio" name="fire-tier" value="0.33"><span>T3</span></label>
+            </div></fieldset>
+            <fieldset class="choice-group"><legend>マップ</legend><div>
+              <label><input type="radio" name="map-size" value="7.2" checked><span>小</span></label>
+              <label><input type="radio" name="map-size" value="4.8"><span>中</span></label>
+              <label><input type="radio" name="map-size" value="3.0"><span>大</span></label>
+            </div></fieldset>
+          </div>
+
+          <div class="option-stack">
+            <fieldset class="choice-group"><legend>人数</legend><div>
+              <label><input type="radio" name="players" value="1" checked><span>ソロ</span></label>
+              <label><input type="radio" name="players" value="2"><span>マルチ</span></label>
+            </div></fieldset>
+            <label class="event-field" for="ghost-events">超常現象被弾<span><input id="ghost-events" type="number" min="0" max="99" step="1" value="0" inputmode="numeric"><b>回</b></span></label>
+          </div>
+
+          <button class="calculate-button" type="submit">推定現在正気度</button>
+        </div>
+      </form>
+    </section>
   </footer>
 
   <script src="app.js"></script>

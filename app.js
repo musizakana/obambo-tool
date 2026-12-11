@@ -1,6 +1,6 @@
-const form = document.querySelector('#minute-form');
 const minuteInput = document.querySelector('#minute');
-const result = document.querySelector('#result');
+const obamboCard = document.querySelector('#obambo-card');
+const obamboResult = document.querySelector('#obambo-result');
 
 // Render each embedded sheet at a desktop-sized viewport, then scale it down to
 // the available panel width. This keeps the source site's three-card columns.
@@ -39,17 +39,64 @@ function judgeMinute(rawMinute) {
   return { minute, remainder, state: remainder === 0 || remainder === 3 ? '穏やか' : '攻撃的' };
 }
 
-function renderJudgement() {
+function renderObamboJudgement() {
   const judgement = judgeMinute(minuteInput.value);
   if (!judgement) {
-    result.className = 'result waiting';
-    result.innerHTML = '<span class="result-label">入力エラー</span><strong>0以上の整数を入力</strong><small>ゲーム内経過時間の「分」に対応しています</small>';
+    obamboCard.classList.remove('calm', 'aggressive');
+    obamboResult.textContent = minuteInput.value === '' ? '未判定' : '入力エラー';
     return;
   }
   const calm = judgement.state === '穏やか';
-  result.className = `result ${calm ? 'calm' : 'aggressive'}`;
-  result.innerHTML = `<span class="result-label">判定結果</span><strong>${judgement.state}</strong><small>${judgement.minute} mod 4 = ${judgement.remainder}</small>`;
+  obamboCard.classList.toggle('calm', calm);
+  obamboCard.classList.toggle('aggressive', !calm);
+  obamboResult.textContent = judgement.state;
 }
 
-form.addEventListener('submit', (event) => { event.preventDefault(); renderJudgement(); });
-minuteInput.addEventListener('input', () => { if (minuteInput.value !== '') renderJudgement(); });
+minuteInput.addEventListener('input', renderObamboJudgement);
+
+let onryoCount = 0;
+const onryoOutput = document.querySelector('#onryo-count');
+
+function setOnryoCount(value) {
+  onryoCount = Math.min(99, Math.max(0, value));
+  onryoOutput.textContent = onryoCount;
+}
+
+document.querySelector('#onryo-minus').addEventListener('click', () => setOnryoCount(onryoCount - 1));
+document.querySelector('#onryo-plus').addEventListener('click', () => setOnryoCount(onryoCount + 1));
+
+const sanityForm = document.querySelector('#sanity-form');
+const sanityResult = document.querySelector('#sanity-result');
+
+function nonNegativeNumber(id) {
+  const value = Number(document.querySelector(id).value);
+  return Number.isFinite(value) && value >= 0 ? value : 0;
+}
+
+function selectedNumber(name) {
+  return Number(document.querySelector(`input[name="${name}"]:checked`).value);
+}
+
+function calculateSanity() {
+  const dark = nonNegativeNumber('#dark-time');
+  const dim = nonNegativeNumber('#dim-time');
+  const fireDark = nonNegativeNumber('#fire-dark-time');
+  const fireDim = nonNegativeNumber('#fire-dim-time');
+  const ghostEvents = Math.min(99, Math.floor(nonNegativeNumber('#ghost-events')));
+  const mapRate = selectedNumber('map-size');
+  const playerRate = selectedNumber('players');
+  const fireRate = selectedNumber('fire-tier');
+
+  const drain = dark * mapRate * playerRate
+    + dim * mapRate * playerRate * 0.8
+    + fireDark * mapRate * playerRate * fireRate
+    + fireDim * mapRate * playerRate * fireRate * 0.8
+    + 10 * ghostEvents;
+  const result = Math.min(100, Math.max(0, 100 - drain));
+  sanityResult.textContent = `${result.toFixed(1)}%`;
+}
+
+sanityForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  calculateSanity();
+});
