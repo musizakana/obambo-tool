@@ -100,3 +100,4 @@ sanityForm.addEventListener('submit', (event) => {
   event.preventDefault();
   calculateSanity();
 });
+sanityForm.addEventListener('input', calculateSanity);
